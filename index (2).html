@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>MECH-LAUNCHER // SYS.CORE</title>
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --panel-bg: #111;
+            --border-color: #333;
+            --accent-color: #ff9900; /* 工业橙 */
+            --text-main: #ddd;
+            --text-dim: #666;
+            --font-mono: 'Consolas', 'Courier New', monospace;
+        }
+
+        * { box-sizing: border-box; user-select: none; }
+        
+        body {
+            margin: 0; padding: 0;
+            background: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-mono);
+            height: 100vh; display: flex; flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* 顶部状态栏 */
+        header {
+            height: 40px; background: #000;
+            border-bottom: 1px solid var(--border-color);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 20px; font-size: 12px; color: var(--text-dim);
+        }
+        .status-dot { 
+            width: 8px; height: 8px; background: #4caf50; 
+            border-radius: 50%; display: inline-block; margin-right: 8px;
+            animation: blink 2s infinite;
+        }
+
+        /* 主体布局 */
+        .container { display: flex; flex: 1; overflow: hidden; }
+
+        /* 左侧机械导航 */
+        nav {
+            width: 220px; background: var(--panel-bg);
+            border-right: 1px solid var(--border-color);
+            display: flex; flex-direction: column;
+        }
+        .nav-item {
+            padding: 15px 20px; cursor: pointer;
+            border-left: 3px solid transparent;
+            transition: all 0.1s; font-size: 14px;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .nav-item:hover { background: #1a1a1a; color: #fff; }
+        .nav-item.active {
+            background: #1a1a1a; color: var(--accent-color);
+            border-left-color: var(--accent-color);
+            box-shadow: inset 0 0 10px rgba(255, 153, 0, 0.1);
+        }
+
+        /* 右侧内容区 */
+        main {
+            flex: 1; padding: 30px; position: relative;
+            background-image: radial-gradient(#222 1px, transparent 1px);
+            background-size: 20px 20px; /* 网格背景 */
+        }
+        
+        .panel { display: none; animation: fadeIn 0.2s; }
+        .panel.active { display: block; }
+
+        h1 { font-size: 24px; margin: 0 0 5px 0; color: #fff; }
+        .sub-text { font-size: 12px; color: var(--accent-color); margin-bottom: 30px; }
+
+        /* 机械风格列表 */
+        .mech-list { display: flex; flex-direction: column; gap: 8px; }
+        .mech-item {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border-color);
+            padding: 12px 15px; display: flex; justify-content: space-between; align-items: center;
+            transition: 0.1s;
+        }
+        .mech-item:hover { border-color: var(--accent-color); background: rgba(255,153,0,0.05); }
+        .mech-item .tag { 
+            font-size: 10px; padding: 2px 6px; 
+            border: 1px solid var(--text-dim); color: var(--text-dim);
+        }
+
+        /* 底部启动区 */
+        footer {
+            height: 80px; background: #000;
+            border-top: 1px solid var(--border-color);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 30px;
+        }
+        .launch-btn {
+            background: var(--accent-color); color: #000;
+            border: none; padding: 10px 40px; font-family: var(--font-mono);
+            font-size: 16px; font-weight: bold; cursor: pointer;
+            clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); /* 切角效果 */
+            transition: 0.2s;
+        }
+        .launch-btn:hover { background: #fff; box-shadow: 0 0 15px var(--accent-color); }
+        .sys-info { font-size: 11px; color: var(--text-dim); text-align: right; line-height: 1.5; }
+
+        /* 动画 */
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div><span class="status-dot"></span>SYS.ONLINE // KERNEL v2.4.1</div>
+        <div id="clock">00:00:00</div>
+    </header>
+
+    <div class="container">
+        <nav>
+            <div class="nav-item active" onclick="switchTab('home')">[01] 系统概览</div>
+            <div class="nav-item" onclick="switchTab('versions')">[02] 版本核心</div>
+            <div class="nav-item" onclick="switchTab('mods')">[03] 模组挂载</div>
+            <div class="nav-item" onclick="switchTab('settings')">[04] 参数配置</div>
+        </nav>
+
+        <main>
+            <div id="home" class="panel active">
+                <h1>SYSTEM OVERVIEW</h1>
+                <div class="sub-text">// 当前运行状态正常，等待指令</div>
+                <div class="mech-list">
+                    <div class="mech-item"><span>当前核心</span> <span class="tag">1.20.1-FORGE</span></div>
+                    <div class="mech-item"><span>内存分配</span> <span class="tag">4096 MB</span></div>
+                    <div class="mech-item"><span>Java 路径</span> <span class="tag">JDK-17</span></div>
+                    <div class="mech-item"><span>渲染引擎</span> <span class="tag">OPENGL 4.6</span></div>
+                </div>
+            </div>
+
+            <div id="versions" class="panel">
+                <h1>VERSION CORE</h1>
+                <div class="sub-text">// 选择要加载的游戏核心</div>
+                <div class="mech-list">
+                    <div class="mech-item"><span>1.20.1-Forge-47.2.0</span> <span class="tag">ACTIVE</span></div>
+                    <div class="mech-item"><span>1.16.5-OptiFine-H9</span> <span class="tag">STABLE</span></div>
+                    <div class="mech-item"><span>1.8.9-Vanilla</span> <span class="tag">LEGACY</span></div>
+                </div>
+            </div>
+
+            <div id="mods" class="panel">
+                <h1>MOD LOADER</h1>
+                <div class="sub-text">// 已挂载模组列表</div>
+                <div class="mech-list">
+                    <div class="mech-item"><span>JEI_Item_Renderer</span> <span class="tag">OK</span></div>
+                    <div class="mech-item"><span>Xaero_Minimap</span> <span class="tag">OK</span></div>
+                    <div class="mech-item"><span>Sodium_Renderer</span> <span class="tag" style="border-color:red; color:red">CONFLICT</span></div>
+                </div>
+            </div>
+
+            <div id="settings" class="panel">
+                <h1>CONFIG PARAMS</h1>
+                <div class="sub-text">// 底层运行参数</div>
+                <div class="mech-list">
+                    <div class="mech-item"><span>Game Directory</span>
