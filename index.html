@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@Av3rucu3的网站 - 资源下载</title>
+    <style>
+        /* 全局重置与基础样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #1a1a1a; /* 深灰色背景 */
+            color: #e0e0e0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        /* 主容器卡片 */
+        .container {
+            background-color: #252525;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            max-width: 600px;
+            width: 90%;
+            border-top: 4px solid #f1c40f; /* 顶部黄色线条 */
+        }
+
+        /* 标题样式 */
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        h1 span {
+            color: #f1c40f; /* 高亮作者ID */
+        }
+
+        /* 说明文本 */
+        .description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #cccccc;
+        }
+
+        /* 提示框/免责声明区域 */
+        .disclaimer-box {
+            background-color: rgba(241, 196, 15, 0.1); /* 淡黄色背景 */
+            border: 1px solid #f1c40f;
+            color: #f1c40f;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+
+        .disclaimer-box strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        /* 跳转按钮样式 */
+        .jump-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #3498db, #2980b9); /* 蓝色渐变 */
+            color: white;
+            text-decoration: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+            border: none;
+            cursor: pointer;
+        }
+
+        .jump-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.6);
+            background: linear-gradient(135deg, #5dade2, #3498db);
+        }
+
+        .jump-btn:active {
+            transform: translateY(1px);
+        }
+
+        /* 底部返回链接 */
+        .footer-link {
+            margin-top: 30px;
+            display: block;
+            color: #666;
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+        .footer-link:hover {
+            color: #999;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- 标题 -->
+        <h1><span>@Av3rucu3</span> 的网站</h1>
+
+        <!-- 主要内容 -->
+        <p class="description">
+            这是另一个作者提供的网盘，你可以在这里下载到相应资源。
+        </p>
+
+        <!-- 提示/免责声明 -->
+        <div class="disclaimer-box">
+            <strong>⚠️ 重要提示</strong>
+            该网盘归此作者管辖，本网站无权干涉其内容安全性与有效性。
+        </div>
+
+        <!-- 跳转按钮 -->
+        <a href="http://frpz.cc/index.html" target="_blank" class="jump-btn">
+            跳转到网盘 ➜
+        </a>
+
+        <!-- 返回主页链接 -->
+        <a href="index.html" class="footer-link">← 返回我的超级建筑服主页</a>
+    </div>
+
+</body>
+</html>
